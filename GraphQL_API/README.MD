@@ -1,4 +1,4 @@
-# GraphQL_API (GraphQL backend for Holberton / Atlas project)
+# GraphQL_API (GraphQL backend for Atlas project)
 
 ## Overview
 This project implements a GraphQL API using Express and mongoose (MongoDB), with:
@@ -18,3 +18,4 @@ npm init -y
 npm install express graphql express-graphql mongoose lodash
 # Optional for front-end tasks:
 # npm install apollo-boost graphql react-apollo --save
+

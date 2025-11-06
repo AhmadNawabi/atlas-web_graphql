@@ -1,0 +1,8 @@
+mutation {
+  addProject(title: "Advanced HTML", weight: 1, description: "Welcome to the Web Stack specialization...") {
+    id
+    title
+    weight
+    description
+  }
+}

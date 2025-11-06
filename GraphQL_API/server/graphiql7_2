@@ -1,0 +1,18 @@
+# Replace <PROJECT_ID> with an id returned by addProject or from projects query
+mutation {
+  addTask(
+    title: "Structure your webpage",
+    weight: 1,
+    description: "Copy the content of 0-index.html into 1-index.html ...",
+    projectId: "<PROJECT_ID>"
+  ) {
+    id
+    title
+    weight
+    description
+    project {
+      id
+      title
+    }
+  }
+}

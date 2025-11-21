@@ -6,26 +6,35 @@ const schema = require('./schema/schema');
 
 const app = express();
 
+// MongoDB Atlas connection string
+const MONGO_URI =
+  process.env.MONGO_URI ||
+  'mongodb+srv://atlasUser:Atlascoding@cluster0.8bszad1.mongodb.net/?appName=Cluster0';
 
-const MONGO_URI = process.env.MONGO_URI || 'mongodb+srv://ahmadnawabi_db_user:<db_password>@cluster0.cvetp1t.mongodb.net/?appName=Cluster0';
+// Connect to MongoDB Atlas
+mongoose
+  .connect(MONGO_URI, {
+    dbName: 'myDatabase', 
+  })
+  .then(() => {
+    console.log('MongoDB connected successfully');
+  })
+  .catch((err) => {
+    console.error('MongoDB connection error:', err);
+  });
 
-mongoose.connect(MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
-
-mongoose.connection.once('open', () => {
-  console.log('connected to database');
-});
-
-app.use('/graphql', graphqlHTTP({
-  schema,
-  graphiql: true
-}));
+// GraphQL endpoint
+app.use(
+  '/graphql',
+  graphqlHTTP({
+    schema,
+    graphiql: true,
+  })
+);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
-  console.log(`now listening for request on port ${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });
 
 module.exports = app;
